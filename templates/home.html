@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARVAM-Everything For Humanity</title>
+    <link rel="icon" href="{{url_for('static',filenmae='logo.png')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='home.css')}}">
+    <script src="https://kit.fontawesome.com/640706a793.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="alert alert-{{ category }} text-center" role="alert">
+        {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<body>
+    <div class="main">
+        <div class="container">
+
+            <div class="sidebar">
+                <ul>
+                    <li>
+                        <span class="item-icon">
+                            <img src="logo.png" width="30px" height="30px">
+                        </span>
+                    </li>
+                    <li>
+                        <span class="item-txt th" style="padding-left: 20px;">
+                            <abbr title="SARVAM-Everything for Humanity" style="text-decoration: none; ">SARVAM</abbr>
+                        </span>
+                    </li>
+
+                    <li class="l">
+                        <a href="#" class="nav-link a">
+                            <span class="item-icon">
+                                <i class="fa-solid fa-house"></i>
+                            </span>
+                            <span class="item-txt">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#about" class="nav-link a">
+                            <span class="item-icon">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </span>
+                            <span class="item-txt">About</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle px-0 align-middle text-white" href="#" id="registerDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span class="ms-1 d-none d-sm-inline">Registration</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow"
+                            aria-labelledby="registerDropdown">
+                            <li><a class="dropdown-item" href="{{url_for('admin_register')}}">Admin Register</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('donor_register')}}">Donor Register</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('recipient_register')}}">Recipient Register</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle px-0 align-middle text-white" href="#" id="signinDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span class="ms-1 d-none d-sm-inline">Sign-in</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="signinDropdown">
+                            <li><a class="dropdown-item" href="{{url_for('admin_login')}}">Admin Sign in</a></li>
+                            <li><a class="dropdown-item" href="{{url_for('recipient_login')}}">Recipient Sign in</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link a">
+                            <span class="item-icon">
+                                <i class="fa-solid fa-address-book"></i>
+                            </span>
+                            <span class="item-txt">
+                                Contact
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <input type="search" name="search" id="search" placeholder="search here...">
+                    </li>
+                    <li>
+                        <a href="{{url_for('logout')}}">
+                            <button>Sign Out</button>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+            <div id="home">
+                <section id="s1">
+                    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="/static/blod donating.jpg" class="d-block w-100" height="400px" width="400px">
+                            </div>
+                            <div class="carousel-item active">
+                                <img src="/static/charity.jpg" class="d-block w-100" height="400px" width="400px">
+                            </div>
+                            <div class="carousel-item active">
+                                <img src="/static/donate.jpg" class="d-block w-100" height="400px" width="400px">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                </section>
+            </div>
+        </div>
+        <div id="about">
+            <section id="s2">
+                <center>
+                    <h1><u>About Us</u></h1>
+                </center><br>
+                <p style="text-align: justify;">
+
+                    Sarvam Organization stands for Service, Aids, Relief, Voluntary Assistance, and Motivation. The word
+                    Sarvam also means “everything” or “all,” symbolizing our commitment to help everyone, everywhere, in
+                    every possible way. We are a non-profit, humanitarian movement driven by the belief that kindness
+                    has no boundaries and that every person can contribute to making the world a better place.
+
+                    At Sarvam, we recognize that donations go far beyond financial aid. We encourage and facilitate
+                    contributions in many forms, including:
+
+                    Blood Donations – to save lives in medical emergencies and support patients in need.
+
+                    Organ Donations – to give a second chance at life to those suffering from critical organ failure.
+
+                    Knowledge Sharing – to educate, empower, and inspire people, breaking the cycle of poverty through
+                    learning.
+
+                    Voluntary Service – where individuals give their time, energy, and skills to uplift communities.
+
+                    Sponsorships – to provide financial and moral support for education, healthcare, or specific
+                    community
+                    projects.
+
+                    Food Donations – to fight hunger and ensure no one sleeps on an empty stomach.
+
+                    Clothing Donations – to restore dignity and comfort to those without proper attire.
+
+                    Our initiatives focus on multiple areas of social welfare, including:
+
+                    Education – providing resources, sponsorships, and training for children and adults who lack access
+                    to
+                    quality education.
+
+                    Healthcare – organizing free medical check-ups, health awareness camps, and supporting patients who
+                    cannot afford treatment.
+
+                    Emergency & Disaster Relief – delivering immediate assistance, shelter, and supplies during floods,
+                    earthquakes, and other crises.
+
+                    Community Development – empowering individuals through skill development programs, employment
+                    opportunities, and self-help initiatives.
+
+                    We believe that every contribution counts, no matter how big or small. A single act of kindness can
+                    create a ripple effect, inspiring others to give and strengthening the spirit of humanity. Our
+                    operations are guided by transparency, integrity, and accountability — ensuring that every resource
+                    is
+                    used effectively to make a genuine impact.
+
+                    Sarvam Organization is more than just a charity; it is a collective effort to bring hope, support,
+                    and
+                    change to people who need it the most. With the help of our donors, volunteers, and community
+                    partners,
+                    we aim to build a future where compassion is the foundation of society, and help reaches every
+                    corner of
+                    the world.
+
+                </p>
+                <p style="text-align: justify;">
+                    At Sarvam, we believe donations are not limited to money. We encourage people to contribute in many
+                    forms, including blood donations that save lives, organ donations that give a second chance to those
+                    in need, knowledge sharing that educates and empowers, voluntary service that strengthens
+                    communities, sponsorships that open doors to opportunities, food donations that fight hunger, and
+                    clothing donations that bring comfort and dignity. By embracing all these forms of giving, we ensure
+                    that help reaches people in the most meaningful ways possible.
+
+                    Our initiatives cover a wide range of areas, such as providing education to underprivileged
+                    children, offering healthcare to those who cannot afford it, organizing blood and health camps,
+                    distributing food and clothing to the poor, and delivering emergency relief during disasters. We
+                    also focus on community development, skill-building, and empowerment programs that help people
+                    become self-reliant and lead better lives.
+
+                    Every contribution matters, no matter how big or small, because a single act of kindness can create
+                    a ripple effect of positive change. We operate with transparency, integrity, and accountability,
+                    ensuring that every resource is used responsibly and effectively.
+
+                    Sarvam Organization is more than just a charity; it is a movement of compassion, action, and hope.
+                    Together with our donors, volunteers, and partners, we are working to build a world where help
+                    reaches every hand in need and kindness touches every heart.
+                </p>
+            </section>
+        </div>
+        <!-- <div class="cardimg">
+            <section id="img">
+            <div class="card">
+                <div class="card-face card-front"> 
+                    <img src="./donate.jpg" height="300px" style="border-radius: 10px;">
+                </div>
+                <div class="card-face card-back">
+                    <p></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-face card-front">
+                    <img src="./make a change.jpg"  style="border-radius: 10px;">
+                </div>
+                <div class="card-face card-back">
+                    <p></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-face card-front">
+                    <img src="./charity.jpg"  style="border-radius: 10px;">
+                </div>
+                <div class="card-face card-back">
+                    <p></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-face card-front">
+                    <img src="./blod donating.jpg"  style="border-radius: 10px;">
+                </div>
+                <div class="card-face card-back">
+                    <p></p>
+                </div>
+            </div>
+        </section>
+        </div> -->
+
+        <div class="footerr">
+            <section id="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-md-6 col-lg-3 text-center">
+                            <p>References</p>
+                            <p>Rules</p>
+                            <p>Services</p>
+                            <p>Policies</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 text-center">
+                            <p>References</p>
+                            <p>Rules</p>
+                            <p>Services</p>
+                            <p>Policies</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 text-center">
+                            <p>References</p>
+                            <p>Rules</p>
+                            <p>Services</p>
+                            <p>Policies</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 text-center">
+                            <p>References</p>
+                            <p>Rules</p>
+                            <p>Services</p>
+                            <p>Policies</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 d-flex flex-row
+                        justify-content-center icons">
+                            <i class="fa-brands fa-github"></i>
+                            <i class="fa-brands fa-youtube"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-facebook"></i>
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- copyright -->
+        <div id="copyright">
+            <section class="text-center" style="background-color: black;">
+                <h5 style="color: white; padding: 1%;">&copy All Rights reserved to Alekhya Frontend
+                    Developer Team, 2025
+                </h5>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

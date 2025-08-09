@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enter OTP</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Background image with cover */
+    body {
+      background: url('https://media.istockphoto.com/id/2164348557/photo/stack-of-old-baby-children-clothes-teddy-bear-toys-sorted-into-donate-categories-donation.jpg?s=612x612&w=0&k=20&c=JcEuwo05UoLWpRbSEqVHAKvGau3o1kl55lMUA1sBhcE=') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Overlay to darken background for better contrast */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .otp-container {
+      position: relative;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1.2rem;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      letter-spacing: 0.3rem;
+      text-align: center;
+    }
+
+    input[type="text"]:focus {
+      border-color: #c5c6c7;
+      box-shadow: 0 0 5px #88898a;
+    }
+
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1.1rem;
+      color: white;
+      background-color: #7b7b7b;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #7b7b7b;
+    }
+
+    /* Responsive font size */
+    @media (max-width: 400px) {
+      input[type="text"] {
+        font-size: 1rem;
+        padding: 0.6rem;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="otp-container">
+    <h2>Enter OTP</h2>
+    <form id="otpForm" method="POST">
+      <input type="text" id="otpInput" name="otp" maxlength="6" placeholder="Enter 6-digit OTP" inputmode="numeric" pattern="[0-9]*" required />
+      
+        <button type="submit">Submit</button>
+
+    </form>
+  </div>
+
+</body>
+</html>
